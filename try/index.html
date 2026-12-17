@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>領収書 OCR 比較 ｜ ブラウザ版</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><span class="mark">▤</span> 領収書 OCR 比較</strong
+      ><a href="../">検証レポート ↗</a>
+    </header>
+    <main>
+      <div class="eyebrow">BROWSER EDITION</div>
+      <h1>同じ領収書を、読み比べる。</h1>
+      <p>
+        画像やPDFはこの端末で処理します。外部サイトへの通信はモデルやライブラリの取得に使います。
+      </p>
+      <section>
+        <h2>1　領収書を選ぶ</h2>
+        <div id="drop">
+          <label class="btn" for="file">ファイルを選択</label>
+          <input
+            id="file"
+            type="file"
+            accept=".pdf,.png,.jpg,.jpeg,.webp"
+            multiple
+          />
+          <span id="filename"
+            >またはここにドロップ　PDF / PNG / JPEG / WebP</span
+          >
+          <button id="sample">サンプルで試す</button>
+        </div>
+        <h2>2　モデルを選ぶ</h2>
+        <div class="models">
+          <label
+            ><input type="checkbox" value="ndl" checked /> NDLOCR-Lite<small
+              >国立国会図書館 · 約78 MB</small
+            ></label
+          >
+          <label
+            ><input type="checkbox" value="paddle" checked /> PaddleOCR<small
+              >PP-OCRv6 Medium · 約139 MB</small
+            ></label
+          >
+          <label
+            ><input type="checkbox" value="qwen" /> Qwen3-VL 4B<small
+              >実験版 · 約3 GB · WebGPU対応PC</small
+            ></label
+          >
+        </div>
+        <p>
+          合計10ページまで。初回は選択したモデルをダウンロードします。Wi-Fi環境を推奨します。Qwenは最新版のPC版Chromeの通常ウィンドウでお試しください。
+        </p>
+        <div class="row">
+          <button id="go" class="btn" disabled>比較を実行　→</button
+          ><button id="stop" hidden>中止</button
+          ><button id="clear">クリア</button
+          ><span id="status" role="status"></span>
+        </div>
+      </section>
+      <div id="errors" role="alert"></div>
+      <article hidden>
+        <div class="row">
+          <h2>比較結果</h2>
+          <select id="page" aria-label="確認するページ"></select
+          ><button id="csv">CSVで保存</button>
+        </div>
+        <div class="split">
+          <section>
+            <div class="row">
+              <h3>原本</h3>
+              <input
+                type="range"
+                min="100"
+                max="350"
+                step="25"
+                value="100"
+                aria-label="原本の拡大率"
+                id="zoom"
+              /><label><input type="checkbox" id="boxes" checked />赤枠</label>
+            </div>
+            <div class="view"><canvas></canvas></div>
+            <label for="ref">正解テキスト（任意）</label
+            ><textarea
+              id="ref"
+              placeholder="入力すると文字の順序を問わず一致度を計算します"
+            ></textarea>
+          </section>
+          <section>
+            <h3>文字起こし</h3>
+            <div id="results"></div>
+          </section>
+        </div>
+        <p>
+          赤枠は選択した結果の検出範囲です。画像を直接読むQwenには表示されません。文字F1は全角・半角を正規化し、空白・改行・順序を無視して文字の出現回数を比較します。金額や日付は原本と照合してください。
+        </p>
+      </article>
+      <footer>
+        モデル提供　<a href="https://github.com/ndl-lab/ndlocr-lite"
+          >国立国会図書館 NDLOCR-Lite</a
+        >（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        ·
+        <a
+          href="https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md"
+          >DINOv3</a
+        >） /
+        <a href="https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx"
+          >PaddleOCR</a
+        >
+        /
+        <a href="https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF">Qwen</a>
+        <br />ブラウザ向けに検出・認識処理を変更しています。<a
+          href="https://github.com/tomokidbusiness-coder/receipt-ocr-compare#ブラウザ版"
+          >仕様・利用条件</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
